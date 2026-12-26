@@ -54,6 +54,11 @@ if {${os.major} < 11} {
     }
 }
 
+# https://github.com/macos-powerpc/powerpc-ports/issues/263
+if {${os.platform} eq "darwin" && ${os.major} < 10} {
+    patchfiles-append   patch-realpath.diff
+}
+
 # see INSTALL.adoc
 configure.cc-append {*}${configure.cc_archflags}
 
